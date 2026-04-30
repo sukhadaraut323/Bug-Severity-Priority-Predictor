@@ -1,0 +1,2127 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase v2.1.0</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5; color: #1a1a2e; min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #1a1a2e; color: white;
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .navbar-brand {
+      font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .navbar-right { display: flex; gap: 12px; align-items: center; }
+    .cart-btn {
+      background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.4);
+      color: #818cf8; padding: 7px 14px;
+      border-radius: 8px; cursor: pointer; font-size: 14px;
+    }
+
+    /* ERROR BANNER */
+    .error-banner {
+      background: #dc2626; color: white;
+      padding: 10px 24px; font-size: 13px;
+      display: none; align-items: center; gap: 10px;
+    }
+    .error-banner.show { display: flex; }
+
+    /* PAGES */
+    .page { display: none; padding: 24px; max-width: 1100px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    /* LOGIN PAGE */
+    .login-card {
+      max-width: 400px; margin: 60px auto;
+      background: white; border-radius: 16px;
+      padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .login-card h2 { margin-bottom: 6px; font-size: 22px; }
+    .login-card p { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 13px; font-weight: 600;
+      color: #475569; margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 14px; outline: none; transition: border 0.2s;
+    }
+    .form-group input:focus { border-color: #6366f1; }
+    .btn-primary {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none; border-radius: 8px; color: white;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .error-box {
+      background: #fef2f2; border: 1px solid #fecaca;
+      border-radius: 8px; padding: 10px 12px;
+      color: #dc2626; font-size: 13px; margin-bottom: 14px;
+      display: none;
+    }
+    .error-box.show { display: block; }
+
+    /* HOME PAGE */
+    .page-title {
+      font-size: 22px; font-weight: 700; margin-bottom: 20px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: white; border-radius: 12px;
+      overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-img {
+      width: 100%; height: 160px;
+      object-fit: cover; background: #e2e8f0;
+      display: flex; align-items: center;
+      justify-content: center; font-size: 48px;
+    }
+    .product-info { padding: 16px; }
+    .product-name { font-weight: 600; margin-bottom: 4px; }
+    .product-price {
+      color: #6366f1; font-weight: 700;
+      font-size: 18px; margin-bottom: 12px;
+    }
+    .btn-add {
+      width: 100%; padding: 8px;
+      background: #6366f1; border: none;
+      border-radius: 8px; color: white;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    /* CART PAGE */
+    .cart-item {
+      background: white; border-radius: 10px;
+      padding: 16px; margin-bottom: 12px;
+      display: flex; justify-content: space-between;
+      align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .cart-total {
+      background: white; border-radius: 10px;
+      padding: 20px; margin-top: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .total-row {
+      display: flex; justify-content: space-between;
+      margin-bottom: 12px; font-size: 15px;
+    }
+    .total-row.final {
+      font-weight: 700; font-size: 18px;
+      border-top: 2px solid #e2e8f0; padding-top: 12px;
+    }
+    .coupon-row {
+      display: flex; gap: 8px; margin-bottom: 16px;
+    }
+    .coupon-input {
+      flex: 1; padding: 9px 12px;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 13px; outline: none;
+    }
+    .btn-coupon {
+      padding: 9px 16px; background: #e0e7ff;
+      border: none; border-radius: 8px;
+      color: #6366f1; font-weight: 600;
+      cursor: pointer; font-size: 13px;
+    }
+    .coupon-msg { font-size: 12px; margin-bottom: 10px; }
+
+    /* PAYMENT PAGE */
+    .payment-card {
+      max-width: 500px;
+      background: white; border-radius: 16px;
+      padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .payment-method {
+      border: 2px solid #e2e8f0; border-radius: 10px;
+      padding: 14px; margin-bottom: 10px; cursor: pointer;
+      transition: border 0.2s; display: flex;
+      align-items: center; gap: 12px;
+    }
+    .payment-method.selected { border-color: #6366f1; background: #eef2ff; }
+    .payment-method span { font-weight: 600; }
+
+    /* ORDERS PAGE */
+    .order-card {
+      background: white; border-radius: 10px;
+      padding: 18px; margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex; justify-content: space-between;
+      align-items: center;
+    }
+    .status-badge {
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+    }
+    .status-delivered {
+      background: #dcfce7; color: #16a34a;
+    }
+    .status-processing {
+      background: #fef3c7; color: #d97706;
+    }
+
+    /* LOG VIEWER */
+    .log-panel {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #0f0f1a; color: #4ade80;
+      font-family: 'Courier New', monospace; font-size: 12px;
+      max-height: 200px; overflow-y: auto;
+      padding: 10px 16px; z-index: 999;
+      border-top: 2px solid #22c55e;
+      display: none;
+    }
+    .log-panel.show { display: block; }
+    .log-line { margin-bottom: 3px; }
+    .log-error { color: #f87171; }
+    .log-warn { color: #facc15; }
+    .log-info { color: #4ade80; }
+    .log-header {
+      display: flex; justify-content: space-between;
+      margin-bottom: 8px; border-bottom: 1px solid #1e3a2f;
+      padding-bottom: 6px;
+    }
+    .log-title { color: #22c55e; font-weight: 700; font-size: 13px; }
+
+    /* DOWNLOAD BTN */
+    .download-log-btn {
+      position: fixed; bottom: 210px; right: 20px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white; border: none; border-radius: 10px;
+      padding: 10px 16px; cursor: pointer;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+      display: none; z-index: 1000;
+    }
+    .download-log-btn.show { display: block; }
+
+    .toggle-log-btn {
+      position: fixed; bottom: 16px; right: 20px;
+      background: #1a1a2e; color: #4ade80;
+      border: 1px solid #22c55e; border-radius: 10px;
+      padding: 8px 14px; cursor: pointer;
+      font-size: 12px; font-weight: 600; z-index: 1001;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: flex; gap: 4px; margin-bottom: 24px;
+      background: white; padding: 6px;
+      border-radius: 10px; width: fit-content;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .nav-tab {
+      padding: 8px 18px; border-radius: 7px;
+      border: none; cursor: pointer; font-size: 13px;
+      font-weight: 600; background: transparent; color: #64748b;
+    }
+    .nav-tab.active { background: #6366f1; color: white; }
+
+    .spinner {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+NAVBAR
+<nav class="navbar">
+  <div class="navbar-brand">🛒 ShopEase</div>
+  <div style="color:#94a3b8; font-size:12px;">v2.1.0 — Demo App</div>
+  <div class="navbar-right">
+    <span id="nav-user" style="color:#94a3b8; font-size:13px;"></span>
+    <button class="cart-btn" onclick="showPage('cart')">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+    <button class="cart-btn" onclick="showPage('orders')">📦 Orders</button>
+    <button class="cart-btn" onclick="logout()"
+      id="logout-btn" style="display:none">Logout</button>
+  </div>
+</nav>
+
+ERROR BANNER
+<div class="error-banner" id="error-banner">
+  <span>🔴</span>
+  <span id="error-banner-text"></span>
+</div>
+
+LOG PANEL
+<div class="log-panel" id="log-panel">
+  <div class="log-header">
+    <span class="log-title">📋 ShopEase Application Log</span>
+    <span style="color:#475569; font-size:11px;">
+      Real-time error tracking
+    </span>
+  </div>
+  <div id="log-content"></div>
+</div>
+
+<button class="toggle-log-btn" onclick="toggleLog()">📋 Logs</button>
+<button class="download-log-btn show" id="download-btn"
+  onclick="downloadLog()">
+  ⬇️ Download Log File
+</button>
+
+==================== LOGIN PAGE ====================
+<div class="page active" id="page-login">
+  <div class="login-card">
+    <h2>Welcome to ShopEase</h2>
+    <p>Sign in to your account to continue shopping</p>
+
+    <div class="error-box" id="login-error"></div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="login-email"
+        placeholder="john@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password"
+        placeholder="••••••••" />
+    </div>
+    <div class="form-group">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="trigger-bug1" />
+        <span style="font-weight:400; color:#94a3b8; font-size:12px;">
+          Remember me on this device
+        </span>
+      </label>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+
+    <p style="margin-top:16px; font-size:12px; color:#94a3b8; text-align:center;">
+      Test credentials: any@email.com / any password
+    </p>
+
+    BUG 1 TRIGGER INFO
+    <div style="margin-top:16px; background:#fef9c3; border:1px solid #fde047;
+      border-radius:8px; padding:10px; font-size:12px; color:#854d0e;">
+      🧪 <strong>Tester Note:</strong> Check "Remember me" checkbox
+      before login to trigger <strong>Bug #1</strong>
+      (NullPointerException in session handler)
+    </div>
+  </div>
+</div>
+
+==================== HOME PAGE ====================
+<div class="page" id="page-home">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab(this,'home')">
+      🏠 Home
+    </button>
+    <button class="nav-tab" onclick="showTab(this,'profile')">
+      👤 Profile
+    </button>
+  </div>
+
+  <p class="page-title">Featured Products</p>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+==================== CART PAGE ====================
+<div class="page" id="page-cart">
+  <h2 class="page-title">🛒 Your Cart</h2>
+  <div id="cart-items-list"></div>
+
+  <div class="cart-total" id="cart-total-section" style="display:none">
+    <h3 style="margin-bottom:16px;">Order Summary</h3>
+
+    <div class="coupon-row">
+      <input class="coupon-input" id="coupon-input"
+        placeholder="Enter coupon code" />
+      <button class="btn-coupon" onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="coupon-msg" id="coupon-msg"></div>
+
+    <div class="total-row">
+      <span>Subtotal</span>
+      <span id="subtotal">₹0</span>
+    </div>
+    <div class="total-row">
+      <span>Discount</span>
+      <span id="discount" style="color:#16a34a;">-₹0</span>
+    </div>
+    <div class="total-row final">
+      <span>Total</span>
+      <span id="total">₹0</span>
+    </div>
+    <button class="btn-primary" style="margin-top:4px"
+      onclick="showPage('payment')">
+      Proceed to Payment →
+    </button>
+
+    BUG 2 TRIGGER INFO
+    <div style="margin-top:12px; background:#fef9c3; border:1px solid #fde047;
+      border-radius:8px; padding:10px; font-size:12px; color:#854d0e;">
+      🧪 <strong>Tester Note:</strong> Enter coupon code
+      <strong>SAVE50</strong> to trigger <strong>Bug #2</strong>
+      (discount calculation overflow — negative total)
+    </div>
+  </div>
+
+  <div id="cart-empty"
+    style="text-align:center; padding:60px; color:#94a3b8;">
+    <p style="font-size:32px">🛒</p>
+    <p>Your cart is empty</p>
+    <button onclick="showPage('home')"
+      style="margin-top:12px; padding:10px 20px; background:#6366f1;
+        border:none; border-radius:8px; color:white; cursor:pointer;">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+==================== PAYMENT PAGE ====================
+<div class="page" id="page-payment">
+  <h2 class="page-title">💳 Payment</h2>
+  <div class="payment-card">
+    <h3 style="margin-bottom:16px;">Select Payment Method</h3>
+
+    <div class="payment-method selected" id="pm-upi"
+      onclick="selectPM('upi')">
+      <span style="font-size:20px;">📱</span>
+      <span>UPI Payment</span>
+    </div>
+    <div class="payment-method" id="pm-card"
+      onclick="selectPM('card')">
+      <span style="font-size:20px;">💳</span>
+      <span>Credit / Debit Card</span>
+    </div>
+    <div class="payment-method" id="pm-cod"
+      onclick="selectPM('cod')">
+      <span style="font-size:20px;">💵</span>
+      <span>Cash on Delivery</span>
+    </div>
+
+    <div style="margin:20px 0; padding:16px; background:#f8fafc;
+      border-radius:8px;">
+      <div style="display:flex; justify-content:space-between;
+        margin-bottom:8px;">
+        <span style="color:#64748b; font-size:14px;">Amount to Pay</span>
+        <span id="pay-amount" style="font-weight:700; font-size:18px;
+          color:#6366f1;">₹0</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="pay-btn" onclick="doPayment()">
+      Pay Now
+    </button>
+
+    BUG 3 TRIGGER INFO
+    <div style="margin-top:12px; background:#fef9c3; border:1px solid #fde047;
+      border-radius:8px; padding:10px; font-size:12px; color:#854d0e;">
+      🧪 <strong>Tester Note:</strong> Select <strong>UPI</strong>
+      and click Pay Now to trigger <strong>Bug #3</strong>
+      (order created but payment webhook timeout — no confirmation)
+    </div>
+  </div>
+</div>
+
+==================== ORDERS PAGE ====================
+<div class="page" id="page-orders">
+  <h2 class="page-title">📦 My Orders</h2>
+  <div id="orders-list"></div>
+</div>
+
+<script>
+// ============================================================
+// APP STATE
+// ============================================================
+let currentUser = null
+let cart = []
+let orders = []
+let selectedPM = 'upi'
+let discount = 0
+let logLines = []
+let errorCount = 0
+
+const products = [
+  { id:1, name:'Wireless Headphones', price:2499, emoji:'🎧' },
+  { id:2, name:'Smart Watch',         price:4999, emoji:'⌚' },
+  { id:3, name:'Running Shoes',       price:1999, emoji:'👟' },
+  { id:4, name:'Laptop Bag',          price:899,  emoji:'💼' },
+  { id:5, name:'Phone Case',          price:299,  emoji:'📱' },
+  { id:6, name:'Water Bottle',        price:449,  emoji:'🍶' },
+]
+
+// ============================================================
+// LOGGING SYSTEM — This generates the log file tester downloads
+// ============================================================
+function log(level, message, details='') {
+  const now = new Date()
+  const ts = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  const line = { level, message, details, ts }
+  logLines.push(line)
+
+  const el = document.getElementById('log-content')
+  const cls = level === 'ERROR' ? 'log-error'
+            : level === 'WARN'  ? 'log-warn' : 'log-info'
+  el.innerHTML += `
+    <div class="log-line ${cls}">
+      [${ts}] [${level}] ${message}
+      ${details ? `<br>&nbsp;&nbsp;&nbsp;→ ${details}` : ''}
+    </div>`
+  el.scrollTop = el.scrollHeight
+
+  if (level === 'ERROR') {
+    errorCount++
+    showBanner(message)
+  }
+}
+
+function showBanner(msg) {
+  const b = document.getElementById('error-banner')
+  document.getElementById('error-banner-text').textContent =
+    `APPLICATION ERROR: ${msg} — Check log panel for details`
+  b.classList.add('show')
+  setTimeout(() => b.classList.remove('show'), 6000)
+}
+
+function toggleLog() {
+  document.getElementById('log-panel').classList.toggle('show')
+}
+
+// function downloadLog() {
+//   // Generate structured log file — tester downloads this
+//   // and uploads to BugSense for auto-fill
+//   const app = 'ShopEase v2.1.0'
+//   const device = navigator.userAgent
+//   const ts = new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })
+
+//   let content = `========================================\n`
+//   content += `APPLICATION ERROR LOG\n`
+//   content += `========================================\n`
+//   content += `App: ${app}\n`
+//   content += `Generated: ${ts}\n`
+//   content += `Platform: Web Browser\n`
+//   content += `Device Info: ${device}\n`
+//   content += `Total Errors: ${errorCount}\n`
+//   content += `========================================\n\n`
+
+//   logLines.forEach(l => {
+//     content += `[${l.ts}] [${l.level}] ${l.message}\n`
+//     if (l.details) content += `  → ${l.details}\n`
+//     content += '\n'
+//   })
+
+//   content += `\n========================================\n`
+//   content += `END OF LOG\n`
+//   content += `========================================\n`
+
+//   // Auto-fill metadata for BugSense
+//   content += `\n[BUGSENSE_META]\n`
+//   content += `APP_NAME=ShopEase\n`
+//   content += `APP_VERSION=v2.1.0\n`
+//   content += `ERROR_COUNT=${errorCount}\n`
+//   content += `LAST_ERROR=${logLines.filter(l=>l.level==='ERROR').slice(-1)[0]?.message || 'None'}\n`
+
+//   const blob = new Blob([content], { type: 'text/plain' })
+//   const url = URL.createObjectURL(blob)
+//   const a = document.createElement('a')
+//   a.href = url
+//   a.download = `shopease_error_log_${Date.now()}.txt`
+//   a.click()
+//   URL.revokeObjectURL(url)
+
+//   log('INFO', 'Log file downloaded by tester for bug report')
+// }
+
+// // ============================================================
+// // AUTH — BUG #1: NullPointerException when "Remember me" checked
+// // ============================================================
+// function doLogin() {
+//   const email = document.getElementById('login-email').value
+//   const pass  = document.getElementById('login-password').value
+//   const rememberMe = document.getElementById('trigger-bug1').checked
+
+//   log('INFO', `Login attempt`, `user=${email}`)
+
+//   if (!email || !pass) {
+//     document.getElementById('login-error').textContent =
+//       'Please enter email and password'
+//     document.getElementById('login-error').classList.add('show')
+//     return
+//   }
+
+//   document.getElementById('login-error').classList.remove('show')
+
+//   if (rememberMe) {
+//     // =====================================================
+//     // BUG #1 — INTENTIONAL BUG
+//     // Error: Developer forgot to initialize sessionToken
+//     // before accessing its property
+//     // Fault: sessionToken is null, accessing .value crashes
+//     // Failure: User sees crash / white error message
+//     // =====================================================
+//     log('INFO', 'Remember me enabled — initializing session token...')
+
+//     try {
+//       let sessionToken = null  // ← FAULT: never initialized properly
+//       // Developer intended: sessionToken = generateToken(email)
+//       // But forgot to call the function
+
+//       const tokenValue = sessionToken.value
+//       // ↑ This crashes — cannot read .value of null
+//       localStorage.setItem('session', tokenValue)
+
+//     } catch(e) {
+//       log('ERROR',
+//         'NullPointerException: sessionToken is null',
+//         `at AuthService.handleLogin() → sessionToken.value\n  → ${e.message}\n  → Stack: AuthService.js:47 → LoginPage.js:23`
+//       )
+
+//     //   // ============================================================
+//     //   // BUG #1 FIX — How developer corrected it
+//     //   // Error was: sessionToken never initialized before use
+//     //   // Fix: Call generateToken(email) before accessing .value
+//     //   // ============================================================
+//     //   function doLoginFixed() {
+//     //   // FIXED CODE — what developer wrote after bug report:
+//     //   function generateToken(email) {
+//     //       return { value: btoa(email + '_' + Date.now()) }
+//     //   }
+//     //   let sessionToken = generateToken(email)  // ← FIXED: properly initialized
+//     //   const tokenValue = sessionToken.value    // ← Now works, no crash
+//     //   localStorage.setItem('session', tokenValue)
+//     //   log('INFO', '[BUG#1 FIXED] Session token generated successfully',
+//     //       `token=${tokenValue.substring(0,20)}...`)
+//     //   }
+
+//       const errBox = document.getElementById('login-error')
+//       errBox.innerHTML = `
+//         <strong>Application Error</strong><br>
+//         Something went wrong during login. Please try again.<br>
+//         <small style="color:#dc2626">
+//           Error: Cannot read properties of null (reading 'value')<br>
+//           Check log panel for full details.
+//         </small>`
+//       errBox.classList.add('show')
+//       return
+//     }
+//   }
+
+//   // Normal login (no remember me)
+//   currentUser = { email, name: email.split('@')[0] }
+//   document.getElementById('nav-user').textContent =
+//     `👤 ${currentUser.name}`
+//   document.getElementById('logout-btn').style.display = 'block'
+
+//   log('INFO', 'Login successful', `user=${email}`)
+//   renderProducts()
+//   showPage('home')
+// }
+
+// ============================================================
+// AUTH — BUG #1: NullPointerException when "Remember me" checked
+// ============================================================
+function doLogin() {
+  const email      = document.getElementById('login-email').value
+  const pass       = document.getElementById('login-password').value
+  const rememberMe = document.getElementById('trigger-bug1').checked
+
+  log('INFO', 'Login attempt', `user=${email}`)
+
+  if (!email || !pass) {
+    const errBox = document.getElementById('login-error')
+    errBox.textContent = 'Please enter email and password'
+    errBox.classList.add('show')
+    return
+  }
+
+  document.getElementById('login-error').classList.remove('show')
+
+  if (rememberMe) {
+    // =====================================================
+    // BUG #1 — INTENTIONAL BUG
+    // Error: Developer forgot to initialize sessionToken
+    // before accessing its property
+    // Fault: sessionToken is null, accessing .value crashes
+    // Failure: User sees crash / white error message
+    // =====================================================
+    log('INFO', 'Remember me enabled — initializing session token...')
+
+    try {
+      let sessionToken = null  // ← FAULT: never initialized properly
+      // Developer intended: sessionToken = generateToken(email)
+      // But forgot to call the function
+
+      const tokenValue = sessionToken.value
+      // ↑ This crashes — cannot read .value of null
+      localStorage.setItem('session', tokenValue)
+
+    } catch(e) {
+      log('ERROR',
+        'NullPointerException: sessionToken is null',
+        `at AuthService.handleLogin() → sessionToken.value\n  → ${e.message}\n  → Stack: AuthService.js:47 → LoginPage.js:23`
+      )
+
+      const errBox = document.getElementById('login-error')
+      errBox.innerHTML = `
+        <strong>Application Error</strong><br>
+        Something went wrong during login. Please try again.<br>
+        <small style="color:#dc2626">
+          Error: Cannot read properties of null (reading 'value')<br>
+          Check log panel for full details.
+        </small>`
+      errBox.classList.add('show')
+      return
+    }
+  }
+
+  // Normal login (no remember me) — works fine
+  currentUser = { email, name: email.split('@')[0] }
+  document.getElementById('nav-user').textContent = `👤 ${currentUser.name}`
+  document.getElementById('logout-btn').style.display = 'block'
+
+  log('INFO', 'Login successful', `user=${email}`)
+  renderProducts()
+  showPage('home')
+}
+
+function downloadLog() {
+  const ts = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+
+  const device = navigator.platform || 'Web Browser'
+  const os = navigator.userAgent.includes('Win') ? 'Windows'
+           : navigator.userAgent.includes('Mac') ? 'macOS'
+           : navigator.userAgent.includes('Linux') ? 'Linux' : 'Other'
+
+  // Find last error details
+  const errors = logLines.filter(l => l.level === 'ERROR')
+  const lastErr = errors.slice(-1)[0]
+  const warns   = logLines.filter(l => l.level === 'WARN')
+
+  // Determine which bug was triggered based on log content
+  let bugTitle = ''
+  let bugModule = ''
+  let userComplaint = ''
+  let stepsToReproduce = ''
+  let expectedBehavior = ''
+  let actualBehavior = ''
+  let testingMethod = ''
+  let evidenceNotes = ''
+
+  const allLogs = logLines.map(l => l.message + ' ' + l.details).join(' ').toLowerCase()
+
+  if (allLogs.includes('sessiontoken') || allLogs.includes('null pointer')) {
+    bugModule       = 'Authentication / Login'
+    userComplaint   = 'App crashes every time I try to login. I cannot access my account at all.'
+    bugTitle        = 'App crashes on login — NullPointerException in session handler'
+    stepsToReproduce =
+      '1. Open ShopEase application\n' +
+      '2. Enter any valid email address\n' +
+      '3. Enter any password\n' +
+      '4. Check the "Remember me" checkbox\n' +
+      '5. Click Sign In button\n' +
+      '6. Observe: App shows error and crashes'
+    expectedBehavior = 'User should be successfully logged in and redirected to home page'
+    actualBehavior   =
+      'App crashes with error: "Cannot read properties of null (reading \'value\')". ' +
+      'Login fails completely. User cannot access any feature.'
+    testingMethod    =
+      'Manual testing on physical device. ' +
+      'Reproduced the exact steps 5 times — crash occurs every time when Remember Me is checked. ' +
+      'Without Remember Me checkbox — login works normally. ' +
+      'Checked browser console — NullPointerException confirmed at AuthService.js:47. ' +
+      'Tested on second device — same result. Root cause isolated to session token initialization.'
+    evidenceNotes    =
+      'Bug reproduced 5 times consistently. ' +
+      'Only occurs when Remember Me checkbox is checked. ' +
+      'Console error: sessionToken is null at AuthService.handleLogin(). ' +
+      'Screenshot and console log captured.'
+
+  } else if (allLogs.includes('discount') || allLogs.includes('coupon') || allLogs.includes('overflow')) {
+    bugModule        = 'Cart / Discount System'
+    userComplaint    = 'The coupon code is giving a negative total. My cart shows minus amount!'
+    bugTitle         = 'SAVE50 coupon causes negative total — discount calculation overflow'
+    stepsToReproduce =
+      '1. Login to ShopEase\n' +
+      '2. Add any product to cart\n' +
+      '3. Go to Cart page\n' +
+      '4. Enter coupon code: SAVE50\n' +
+      '5. Click Apply\n' +
+      '6. Observe: Total amount becomes negative (e.g. -₹12,495)'
+    expectedBehavior = 'Coupon SAVE50 should apply 50% discount and show a positive total amount'
+    actualBehavior   =
+      'Total becomes a large negative number. ' +
+      'For a ₹2,499 item, total shows -₹10,000. ' +
+      'User could potentially checkout with negative amount causing financial loss.'
+    testingMethod    =
+      'Manual testing. Added Wireless Headphones (₹2,499) to cart. ' +
+      'Applied SAVE50 coupon — total showed -₹9,997. ' +
+      'Checked console: discount = subtotal * 5.0 instead of 0.5. ' +
+      'Tested with different cart amounts — all produce negative totals. ' +
+      'Verified: SAVE10 coupon works correctly. Issue specific to SAVE50 multiplier.'
+    evidenceNotes    =
+      'Reproduced every time SAVE50 is applied. ' +
+      'Root cause identified: CartService.js line 89 uses multiplier 5.0 instead of 0.5. ' +
+      'Financial impact: Users could exploit this for free purchases.'
+
+  } else if (allLogs.includes('webhook') || allLogs.includes('order creation') || allLogs.includes('timeout')) {
+    bugModule        = 'Payment / Order Management'
+    userComplaint    = 'I paid via UPI but my order was never created. My money is gone but no order!'
+    bugTitle         = 'UPI payment deducted but order not created — webhook timeout'
+    stepsToReproduce =
+      '1. Login to ShopEase\n' +
+      '2. Add any product to cart\n' +
+      '3. Proceed to payment\n' +
+      '4. Select UPI payment method\n' +
+      '5. Click Pay Now\n' +
+      '6. Wait for payment processing\n' +
+      '7. Check Orders page — order not created\n' +
+      '8. Check bank account — money deducted'
+    expectedBehavior =
+      'After successful UPI payment, order should be created immediately ' +
+      'and user should see order confirmation with order ID'
+    actualBehavior   =
+      'Payment is processed and money is deducted from bank account. ' +
+      'However, order is never created in the system. ' +
+      'Orders page remains empty. No confirmation received. ' +
+      'User sees payment issue error message.'
+    testingMethod    =
+      'Manual testing with test UPI credentials. ' +
+      'Reproduced 3 times — payment always goes through but order never created. ' +
+      'COD and Card payments work correctly — issue specific to UPI. ' +
+      'Console log shows: webhook timeout after 2000ms. ' +
+      'Payment gateway confirms payment SUCCESS but order_id = null in system. ' +
+      'Network tab shows OrderService request timing out.'
+    evidenceNotes    =
+      'Critical financial bug — money deducted without order. ' +
+      'Reproduced 3 times with test UPI. ' +
+      'Root cause: webhook_timeout set to 2000ms, too short for UPI callback. ' +
+      'OrderService.js line 156 transaction rolls back before payment confirmed.'
+  }
+
+  // Frequency based on reproduction
+  const frequency = allLogs.includes('always') || errors.length > 2
+    ? 'Always' : errors.length > 0 ? 'Often' : 'Occasionally'
+
+  let content = `========================================\n`
+  content += `SHOPEASE APPLICATION ERROR LOG\n`
+  content += `========================================\n`
+  content += `App: ShopEase\n`
+  content += `Version: v2.1.0\n`
+  content += `Generated: ${ts}\n`
+  content += `Device: ${device}\n`
+  content += `OS: ${os}\n`
+  content += `Total Errors: ${errorCount}\n`
+  content += `Total Warnings: ${warns.length}\n`
+  content += `========================================\n\n`
+
+  content += `--- RAW LOG ENTRIES ---\n\n`
+  logLines.forEach(l => {
+    content += `[${l.ts}] [${l.level}] ${l.message}\n`
+    if (l.details) content += `  → ${l.details}\n`
+    content += '\n'
+  })
+
+  content += `\n========================================\n`
+  content += `BUGSENSE AUTO-FILL DATA\n`
+  content += `========================================\n`
+  content += `APP_NAME=ShopEase\n`
+  content += `APP_VERSION=v2.1.0\n`
+  content += `APP_MODULE=${bugModule}\n`
+  content += `USER_COMPLAINT=${userComplaint}\n`
+  content += `BUG_TITLE=${bugTitle}\n`
+  content += `STEPS_TO_REPRODUCE=${stepsToReproduce}\n`
+  content += `EXPECTED_BEHAVIOR=${expectedBehavior}\n`
+  content += `ACTUAL_BEHAVIOR=${actualBehavior}\n`
+  content += `DEVICE=${device}\n`
+  content += `OS=${os}\n`
+  content += `FREQUENCY=${frequency}\n`
+  content += `TESTING_METHOD=${testingMethod}\n`
+  content += `EVIDENCE_NOTES=${evidenceNotes}\n`
+  content += `REPRODUCTION_COUNT=${errors.length >= 5 ? 'Every time' : errors.length >= 3 ? '4-5 times' : errors.length >= 2 ? '2-3 times' : '1 time'}\n`
+  content += `ERROR_COUNT=${errorCount}\n`
+  content += `LAST_ERROR=${lastErr?.message || 'None'}\n`
+  content += `ERROR_STACK=${lastErr?.details || 'None'}\n`
+
+  const blob = new Blob([content], { type: 'text/plain' })
+  const url  = URL.createObjectURL(blob)
+  const a    = document.createElement('a')
+  a.href = url
+  a.download = `shopease_log_${Date.now()}.txt`
+  a.click()
+  URL.revokeObjectURL(url)
+
+  log('INFO', 'Log file downloaded by tester', `errors=${errorCount}`)
+}
+
+function logout() {
+  currentUser = null
+  cart = []
+  document.getElementById('nav-user').textContent = ''
+  document.getElementById('logout-btn').style.display = 'none'
+  document.getElementById('cart-count').textContent = '0'
+  log('INFO', 'User logged out')
+  showPage('login')
+}
+
+// ============================================================
+// PRODUCTS
+// ============================================================
+function renderProducts() {
+  const grid = document.getElementById('products-grid')
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">₹${p.price.toLocaleString()}</div>
+        <button class="btn-add" onclick="addToCart(${p.id})">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  `).join('')
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id)
+  const existing = cart.find(c => c.id === id)
+  if (existing) existing.qty++
+  else cart.push({ ...product, qty: 1 })
+
+  document.getElementById('cart-count').textContent = cart.length
+  log('INFO', `Product added to cart`, `product=${product.name} price=₹${product.price}`)
+}
+
+// ============================================================
+// CART — BUG #2: Discount overflow (negative total)
+// ============================================================
+function renderCart() {
+  const listEl = document.getElementById('cart-items-list')
+  const emptyEl = document.getElementById('cart-empty')
+  const totalSection = document.getElementById('cart-total-section')
+
+  if (cart.length === 0) {
+    listEl.innerHTML = ''
+    emptyEl.style.display = 'block'
+    totalSection.style.display = 'none'
+    return
+  }
+
+  emptyEl.style.display = 'none'
+  totalSection.style.display = 'block'
+
+  listEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <div style="font-weight:600">${item.emoji} ${item.name}</div>
+        <div style="color:#64748b; font-size:13px">
+          ₹${item.price} × ${item.qty}
+        </div>
+      </div>
+      <div style="font-weight:700; color:#6366f1">
+        ₹${(item.price * item.qty).toLocaleString()}
+      </div>
+    </div>
+  `).join('')
+
+  updateTotals()
+}
+
+function applyCoupon() {
+  const code = document.getElementById('coupon-input').value.trim()
+  const msgEl = document.getElementById('coupon-msg')
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0)
+
+  log('INFO', `Coupon applied`, `code=${code} subtotal=₹${subtotal}`)
+
+  if (code === 'SAVE10') {
+    discount = subtotal * 0.1
+    // BUG #2 FIX — developer corrects 5.0 to 0.5
+    // discount = subtotal * 0.5  // ← FIXED version
+    msgEl.style.color = '#16a34a'
+    msgEl.textContent = '✅ 10% discount applied!'
+    log('INFO', 'Coupon SAVE10 valid', `discount=₹${discount}`)
+
+  } else if (code === 'SAVE50') {
+    // =====================================================
+    // BUG #2 — INTENTIONAL BUG
+    // Error: Developer used wrong discount percentage (500%)
+    // Fault: discount = subtotal * 5.0 instead of 0.5
+    // Failure: Total becomes negative, user sees -₹XXXX
+    // =====================================================
+    log('WARN', 'Applying SAVE50 coupon...', `subtotal=₹${subtotal}`)
+
+    discount = subtotal * 5.0
+    // ↑ FAULT: Should be 0.5 (50%) but developer wrote 5.0 (500%)
+
+    const total = subtotal - discount
+    log('ERROR',
+      'Discount calculation overflow — negative total',
+      `subtotal=₹${subtotal} discount=₹${discount} total=₹${total}\n  → at CartService.applyDiscount() CartService.js:89\n  → Expected: discount = subtotal * 0.5\n  → Actual: discount = subtotal * 5.0 (500% applied)`
+    )
+
+    msgEl.style.color = '#dc2626'
+    msgEl.textContent = '⚠️ Coupon applied — check total amount!'
+
+  } else if (code === '') {
+    discount = 0
+    msgEl.textContent = ''
+  } else {
+    discount = 0
+    msgEl.style.color = '#dc2626'
+    msgEl.textContent = '❌ Invalid coupon code'
+    log('WARN', 'Invalid coupon code entered', `code=${code}`)
+  }
+
+  updateTotals()
+}
+
+function updateTotals() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0)
+  const total = subtotal - discount
+  document.getElementById('subtotal').textContent =
+    `₹${subtotal.toLocaleString()}`
+  document.getElementById('discount').textContent =
+    `-₹${discount.toLocaleString()}`
+  document.getElementById('total').textContent =
+    `₹${total.toLocaleString()}`
+  document.getElementById('pay-amount').textContent =
+    `₹${total.toLocaleString()}`
+
+  if (total < 0) {
+    document.getElementById('total').style.color = '#dc2626'
+    document.getElementById('total').textContent =
+      `₹${total.toLocaleString()} ⚠️ INVALID`
+  }
+}
+
+// ============================================================
+// PAYMENT — BUG #3: UPI webhook timeout, order not created
+// ============================================================
+function selectPM(method) {
+  selectedPM = method
+  document.querySelectorAll('.payment-method').forEach(el =>
+    el.classList.remove('selected'))
+  document.getElementById(`pm-${method}`).classList.add('selected')
+}
+
+function doPayment() {
+  const btn = document.getElementById('pay-btn')
+
+  if (selectedPM === 'upi') {
+    // =====================================================
+    // BUG #3 — INTENTIONAL BUG
+    // Error: Developer set webhook timeout too short (2s)
+    // Fault: Payment confirmed by gateway but order creation
+    //        times out before webhook response arrives
+    // Failure: Money deducted, no order created, no confirmation
+    // =====================================================
+    log('INFO', 'UPI payment initiated',
+      `amount=₹${document.getElementById('pay-amount').textContent}`)
+
+    btn.innerHTML = '<span class="spinner"></span>Processing payment...'
+    btn.disabled = true
+
+    log('INFO', 'Payment request sent to UPI gateway')
+    log('INFO', 'Waiting for payment confirmation...')
+
+    setTimeout(() => {
+      log('INFO', 'UPI payment confirmed by gateway',
+        `payment_id=PAY_${Date.now()} status=SUCCESS`)
+      log('INFO', 'Creating order in system...')
+      log('WARN', 'Order service response delayed...',
+        // 'webhook_timeout=30000ms')
+        'webhook_timeout=2000ms')
+    }, 1500)
+
+    setTimeout(() => {
+      log('ERROR',
+        'Order creation failed — webhook timeout',
+        `payment_id=PAY_${Date.now()} status=SUCCESS (in gateway)\n  order_id=null (not created)\n  → at OrderService.createOrder() OrderService.js:156\n  → Webhook timeout: 2000ms exceeded\n  → Payment deducted but order not placed\n  → Database transaction rolled back`
+      )
+
+      btn.innerHTML = 'Pay Now'
+      btn.disabled = false
+
+      showPage('orders')
+      renderOrders(true)
+
+    }, 3000)
+    // BUG #3 FIX — developer increases webhook timeout
+    // Original: webhook_timeout = 2000ms  ← too short
+    // Fixed:    webhook_timeout = 30000ms ← enough time for UPI response
+    // Also added: order creation retry logic with transaction rollback protection
+
+  } else {
+    // COD or Card — works fine
+    log('INFO', `${selectedPM} payment successful`)
+    orders.push({
+      id: `ORD${Date.now()}`,
+      items: [...cart],
+      status: 'Processing',
+      date: new Date().toLocaleDateString('en-IN')
+    })
+    cart = []
+    document.getElementById('cart-count').textContent = '0'
+    showPage('orders')
+    renderOrders(false)
+    log('INFO', 'Order created successfully')
+  }
+}
+
+function renderOrders(bugTriggered) {
+  const el = document.getElementById('orders-list')
+
+  if (bugTriggered) {
+    el.innerHTML = `
+      <div style="background:#fef2f2; border:1px solid #fecaca;
+        border-radius:10px; padding:20px; margin-bottom:16px;">
+        <h3 style="color:#dc2626; margin-bottom:8px;">
+          ⚠️ Payment Issue Detected
+        </h3>
+        <p style="color:#7f1d1d; font-size:14px; margin-bottom:8px;">
+          Your payment was processed but your order could not be created.
+          Please contact support with reference: PAY_${Date.now()}
+        </p>
+        <p style="color:#94a3b8; font-size:12px;">
+          This is Bug #3 in action — check the log panel for full error details.
+        </p>
+      </div>
+      ${renderOrderCards()}`
+  } else {
+    el.innerHTML = renderOrderCards()
+  }
+}
+
+function renderOrderCards() {
+  if (orders.length === 0)
+    return `<p style="color:#94a3b8; text-align:center; padding:40px">
+      No orders yet</p>`
+  return orders.map(o => `
+    <div class="order-card">
+      <div>
+        <div style="font-weight:700">Order #${o.id}</div>
+        <div style="color:#64748b; font-size:13px">${o.date}</div>
+        <div style="color:#94a3b8; font-size:12px; margin-top:4px">
+          ${o.items.map(i => i.name).join(', ')}
+        </div>
+      </div>
+      <span class="status-badge status-${o.status === 'Delivered'
+        ? 'delivered' : 'processing'}">
+        ${o.status}
+      </span>
+    </div>
+  `).join('')
+}
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active'))
+  document.getElementById(`page-${name}`).classList.add('active')
+
+  if (name === 'cart') renderCart()
+  if (name === 'orders' && !document.getElementById('orders-list').innerHTML)
+    renderOrders(false)
+
+  log('INFO', `Navigation`, `page=${name}`)
+}
+
+function showTab(btn, tab) {
+  document.querySelectorAll('.nav-tab').forEach(b =>
+    b.classList.remove('active'))
+  btn.classList.add('active')
+}
+
+// Init log
+log('INFO', 'ShopEase v2.1.0 initialized', 'Environment: Demo/Testing')
+log('INFO', 'Session started', `ts=${new Date().toLocaleString()}`)
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase v2.1.0</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; min-height: 100vh; }
+
+    .navbar {
+      background: #1a1a2e; color: white; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .navbar-brand {
+      font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .navbar-right { display: flex; gap: 12px; align-items: center; }
+    .cart-btn {
+      background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4);
+      color: #818cf8; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 14px;
+    }
+
+    .error-banner {
+      background: #dc2626; color: white; padding: 10px 24px;
+      font-size: 13px; display: none; align-items: center; gap: 10px;
+    }
+    .error-banner.show { display: flex; }
+
+    .page { display: none; padding: 24px; max-width: 1100px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    /* LOGIN */
+    .login-card {
+      max-width: 440px; margin: 40px auto;
+      background: white; border-radius: 16px;
+      padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .login-card h2 { margin-bottom: 4px; font-size: 22px; }
+    .login-card p { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0;
+      border-radius: 8px; font-size: 14px; outline: none; transition: border 0.2s;
+      box-sizing: border-box;
+    }
+    .form-group input:focus { border-color: #6366f1; }
+    .btn-primary {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none; border-radius: 8px; color: white;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .error-box {
+      background: #fef2f2; border: 1px solid #fecaca;
+      border-radius: 8px; padding: 10px 12px; color: #dc2626;
+      font-size: 13px; margin-bottom: 14px; display: none; line-height: 1.5;
+    }
+    .error-box.show { display: block; }
+
+    .tester-note {
+      margin-top: 12px; background: #fef9c3; border: 1px solid #fde047;
+      border-radius: 8px; padding: 10px; font-size: 12px; color: #854d0e;
+    }
+
+    /* BUG SELECTOR */
+    .bug-selector {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 14px; margin-bottom: 16px;
+    }
+    .bug-selector p { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+    .bug-options { display: flex; flex-direction: column; gap: 8px; }
+    .bug-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #e2e8f0; background: white; transition: all 0.2s;
+    }
+    .bug-option:hover { border-color: #6366f1; background: #eef2ff; }
+    .bug-option input[type="radio"] { accent-color: #6366f1; }
+    .bug-option-label { font-size: 12px; }
+    .bug-option-label strong { display: block; color: #1a1a2e; margin-bottom: 1px; }
+    .bug-option-label span { color: #64748b; }
+
+    /* HOME */
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+    .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s; }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-img { width: 100%; height: 160px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .product-info { padding: 16px; }
+    .product-name { font-weight: 600; margin-bottom: 4px; }
+    .product-price { color: #6366f1; font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+    .btn-add { width: 100%; padding: 8px; background: #6366f1; border: none; border-radius: 8px; color: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    /* CART */
+    .cart-item { background: white; border-radius: 10px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .cart-total { background: white; border-radius: 10px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+    .total-row.final { font-weight: 700; font-size: 18px; border-top: 2px solid #e2e8f0; padding-top: 12px; }
+    .coupon-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .coupon-input { flex: 1; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; outline: none; }
+    .btn-coupon { padding: 9px 16px; background: #e0e7ff; border: none; border-radius: 8px; color: #6366f1; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .coupon-msg { font-size: 12px; margin-bottom: 10px; min-height: 18px; }
+
+    /* PAYMENT */
+    .payment-card { max-width: 500px; background: white; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .payment-method { border: 2px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: border 0.2s; display: flex; align-items: center; gap: 12px; }
+    .payment-method.selected { border-color: #6366f1; background: #eef2ff; }
+    .payment-method span { font-weight: 600; }
+
+    /* ORDERS */
+    .order-card { background: white; border-radius: 10px; padding: 18px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .status-delivered { background: #dcfce7; color: #16a34a; }
+    .status-processing { background: #fef3c7; color: #d97706; }
+
+    /* LOG */
+    .log-panel {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #0f0f1a; color: #4ade80;
+      font-family: 'Courier New', monospace; font-size: 12px;
+      max-height: 220px; overflow-y: auto; padding: 10px 16px;
+      z-index: 999; border-top: 2px solid #22c55e; display: none;
+    }
+    .log-panel.show { display: block; }
+    .log-line { margin-bottom: 4px; line-height: 1.5; }
+    .log-error { color: #f87171; }
+    .log-warn  { color: #facc15; }
+    .log-info  { color: #4ade80; }
+    .log-header { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #1e3a2f; padding-bottom: 6px; }
+    .log-title  { color: #22c55e; font-weight: 700; font-size: 13px; }
+
+    .toggle-log-btn {
+      position: fixed; bottom: 16px; right: 20px;
+      background: #1a1a2e; color: #4ade80; border: 1px solid #22c55e;
+      border-radius: 10px; padding: 8px 14px; cursor: pointer;
+      font-size: 12px; font-weight: 600; z-index: 1001;
+    }
+    .download-log-btn {
+      position: fixed; bottom: 55px; right: 20px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white; border: none; border-radius: 10px;
+      padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(99,102,241,0.4); z-index: 1000;
+    }
+
+    .nav-tabs { display: flex; gap: 4px; margin-bottom: 24px; background: white; padding: 6px; border-radius: 10px; width: fit-content; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .nav-tab { padding: 8px 18px; border-radius: 7px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; background: transparent; color: #64748b; }
+    .nav-tab.active { background: #6366f1; color: white; }
+
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">🛒 ShopEase</div>
+  <div style="color:#94a3b8; font-size:12px;">v2.1.0 — Demo App for Testing</div>
+  <div class="navbar-right">
+    <span id="nav-user" style="color:#94a3b8; font-size:13px;"></span>
+    <button class="cart-btn" onclick="showPage('cart')">🛒 Cart (<span id="cart-count">0</span>)</button>
+    <button class="cart-btn" onclick="showPage('orders')">📦 Orders</button>
+    <button class="cart-btn" id="logout-btn" style="display:none" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="error-banner" id="error-banner">
+  <span>🔴</span>
+  <span id="error-banner-text"></span>
+</div>
+
+<!-- LOG PANEL -->
+<div class="log-panel" id="log-panel">
+  <div class="log-header">
+    <span class="log-title">📋 ShopEase Application Log — Real-time</span>
+    <span style="color:#475569; font-size:11px;">Download log → Upload to BugSense</span>
+  </div>
+  <div id="log-content"></div>
+</div>
+
+<button class="toggle-log-btn" onclick="toggleLog()">📋 View Logs</button>
+<button class="download-log-btn" onclick="downloadLog()">⬇️ Download Log File</button>
+
+<!-- ====== LOGIN PAGE ====== -->
+<!-- <div class="page active" id="page-login">
+  <div class="login-card">
+    <h2>Welcome to ShopEase 🛒</h2>
+    <p>Sign in to your account. Use any username and password.</p>
+
+    <div class="error-box" id="login-error"></div>
+
+    <div class="form-group">
+      <label>Username / Email</label>
+      FIXED: type="text" instead of type="email" so no browser validation blocks input
+      <input type="text" id="login-email" placeholder="e.g. john or john@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="any password" />
+    </div>
+
+    BUG SELECTOR — Tester chooses which bug to trigger
+    <div class="bug-selector">
+      <p>🧪 TESTER: Select scenario to test</p>
+      <div class="bug-options">
+        <label class="bug-option">
+          <input type="radio" name="bug" value="none" checked />
+          <div class="bug-option-label">
+            <strong>✅ Normal Login (No Bug)</strong>
+            <span>Login works correctly — for demonstration</span>
+          </div>
+        </label>
+        <label class="bug-option">
+          <input type="radio" name="bug" value="bug1" />
+          <div class="bug-option-label">
+            <strong>🔴 Trigger Bug #1 — NullPointerException</strong>
+            <span>Session token crash on login (Critical severity)</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+
+    <div class="tester-note" style="margin-top:12px;">
+      💡 <strong>How to test:</strong> Select "Trigger Bug #1" above, 
+      enter any username/password, click Sign In. The bug will appear.
+      Then click 📋 View Logs to see the error, and ⬇️ Download Log File
+      to get the log for uploading to BugSense.
+    </div>
+  </div>
+</div> -->
+
+<div class="page active" id="page-login">
+  <div class="login-card">
+    <h2>Welcome to ShopEase 🛒</h2>
+    <p>Sign in to your account to continue shopping</p>
+
+    <div class="error-box" id="login-error"></div>
+
+    <div class="form-group">
+      <label>Username / Email</label>
+      <input type="text" id="login-email"
+        placeholder="e.g. john or john@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password"
+        placeholder="any password" />
+    </div>
+    <div class="form-group">
+      <label style="display:flex; align-items:center;
+        gap:8px; cursor:pointer; font-weight:400;">
+        <input type="checkbox" id="remember-me" />
+        <span style="color:#64748b; font-size:13px;">
+          Remember me on this device
+        </span>
+      </label>
+    </div>
+
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+
+    <p style="margin-top:12px; font-size:12px;
+      color:#94a3b8; text-align:center;">
+      Any username and password works for demo
+    </p>
+
+    <div style="margin-top:14px; background:#fef9c3;
+      border:1px solid #fde047; border-radius:8px;
+      padding:10px; font-size:12px; color:#854d0e;">
+      🧪 <strong>Tester Note:</strong> Check
+      <strong>Remember me</strong> checkbox before clicking
+      Sign In to reproduce Bug #1
+      (NullPointerException — session token crash).
+    </div>
+  </div>
+</div>
+
+<!-- ====== HOME PAGE ====== -->
+<div class="page" id="page-home">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab(this)">🏠 Home</button>
+    <button class="nav-tab" onclick="showTab(this)">👤 Profile</button>
+  </div>
+  <p class="page-title">Featured Products</p>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<!-- ====== CART PAGE ====== -->
+<div class="page" id="page-cart">
+  <h2 class="page-title">🛒 Your Cart</h2>
+  <div id="cart-items-list"></div>
+
+  <div class="cart-total" id="cart-total-section" style="display:none">
+    <h3 style="margin-bottom:16px;">Order Summary</h3>
+
+    <div class="coupon-row">
+      <input class="coupon-input" id="coupon-input" placeholder="Enter coupon code" />
+      <button class="btn-coupon" onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="coupon-msg" id="coupon-msg"></div>
+
+    <div class="total-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <div class="total-row"><span>Discount</span><span id="discount" style="color:#16a34a;">-₹0</span></div>
+    <div class="total-row final"><span>Total</span><span id="total">₹0</span></div>
+
+    <button class="btn-primary" style="margin-top:4px" onclick="showPage('payment')">
+      Proceed to Payment →
+    </button>
+
+    <div class="tester-note" style="margin-top:12px;">
+      🧪 <strong>Bug #2 Test:</strong> Enter coupon code <strong>SAVE50</strong> 
+      and click Apply to trigger the discount overflow bug 
+      (total becomes negative — financial calculation error).
+      <br><br>
+      ✅ <strong>Working coupon:</strong> SAVE10 (10% off — works correctly)
+    </div>
+  </div>
+
+  <div id="cart-empty" style="text-align:center; padding:60px; color:#94a3b8; display:none">
+    <p style="font-size:32px">🛒</p>
+    <p>Your cart is empty</p>
+    <button onclick="showPage('home')" style="margin-top:12px; padding:10px 20px; background:#6366f1; border:none; border-radius:8px; color:white; cursor:pointer;">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+<!-- ====== PAYMENT PAGE ====== -->
+<div class="page" id="page-payment">
+  <h2 class="page-title">💳 Payment</h2>
+  <div class="payment-card">
+    <h3 style="margin-bottom:16px;">Select Payment Method</h3>
+
+    <div class="payment-method selected" id="pm-upi" onclick="selectPM('upi')">
+      <span style="font-size:20px;">📱</span><span>UPI Payment</span>
+    </div>
+    <div class="payment-method" id="pm-card" onclick="selectPM('card')">
+      <span style="font-size:20px;">💳</span><span>Credit / Debit Card</span>
+    </div>
+    <div class="payment-method" id="pm-cod" onclick="selectPM('cod')">
+      <span style="font-size:20px;">💵</span><span>Cash on Delivery</span>
+    </div>
+
+    <div style="margin:20px 0; padding:16px; background:#f8fafc; border-radius:8px;">
+      <div style="display:flex; justify-content:space-between;">
+        <span style="color:#64748b; font-size:14px;">Amount to Pay</span>
+        <span id="pay-amount" style="font-weight:700; font-size:18px; color:#6366f1;">₹0</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="pay-btn" onclick="doPayment()">Pay Now</button>
+
+    <div class="tester-note" style="margin-top:12px;">
+      🧪 <strong>Bug #3 Test:</strong> Select <strong>UPI</strong> payment 
+      and click Pay Now. Payment will be "deducted" but order will NOT be created 
+      (webhook timeout bug). Check Orders page — it will be empty despite payment going through.
+      <br><br>
+      ✅ <strong>Working payment:</strong> Select Card or COD — order created successfully.
+    </div>
+  </div>
+</div>
+
+<!-- ====== ORDERS PAGE ====== -->
+<div class="page" id="page-orders">
+  <h2 class="page-title">📦 My Orders</h2>
+  <div id="orders-list"></div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────
+let currentUser  = null
+let cart         = []
+let orders       = []
+let selectedPM   = 'upi'
+let discount     = 0
+let logLines     = []
+let errorCount   = 0
+
+const products = [
+  { id:1, name:'Wireless Headphones', price:2499, emoji:'🎧' },
+  { id:2, name:'Smart Watch',         price:4999, emoji:'⌚' },
+  { id:3, name:'Running Shoes',       price:1999, emoji:'👟' },
+  { id:4, name:'Laptop Bag',          price:899,  emoji:'💼' },
+  { id:5, name:'Phone Case',          price:299,  emoji:'📱' },
+  { id:6, name:'Water Bottle',        price:449,  emoji:'🍶' },
+]
+
+// ── Logging ────────────────────────────────────────────────
+function log(level, message, details='') {
+  const ts   = new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })
+  logLines.push({ level, message, details, ts })
+
+  const el  = document.getElementById('log-content')
+  const cls = level==='ERROR' ? 'log-error' : level==='WARN' ? 'log-warn' : 'log-info'
+  el.innerHTML +=
+    `<div class="log-line ${cls}">[${ts}] [${level}] ${message}` +
+    (details ? `<br>&nbsp;&nbsp;&nbsp;→ ${details}` : '') +
+    `</div>`
+  el.scrollTop = el.scrollHeight
+
+  if (level === 'ERROR') { errorCount++; showBanner(message) }
+}
+
+function showBanner(msg) {
+  const b = document.getElementById('error-banner')
+  document.getElementById('error-banner-text').textContent =
+    `APPLICATION ERROR: ${msg} — Open 📋 View Logs for details`
+  b.classList.add('show')
+  setTimeout(() => b.classList.remove('show'), 8000)
+}
+
+function toggleLog() {
+  document.getElementById('log-panel').classList.toggle('show')
+}
+
+// ── Download Log — structured for BugSense auto-fill ──────
+function downloadLog() {
+  const ts     = new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })
+  const device = navigator.platform || 'Web Browser'
+  const osRaw  = navigator.userAgent
+  const os     = osRaw.includes('Win')   ? 'Windows'
+               : osRaw.includes('Mac')   ? 'macOS'
+               : osRaw.includes('Linux') ? 'Linux'  : 'Other'
+
+  const errors  = logLines.filter(l => l.level === 'ERROR')
+  const warns   = logLines.filter(l => l.level === 'WARN')
+  const lastErr = errors.slice(-1)[0]
+  const allText = logLines.map(l => (l.message+' '+l.details).toLowerCase()).join(' ')
+
+  // Detect which bug was triggered
+  let module='', complaint='', title='', steps='', expected='', actual='', method='', evidence=''
+
+  if (allText.includes('sessiontoken') || allText.includes('null pointer') || allText.includes('nullpointer')) {
+    module    = 'Authentication / Login'
+    complaint = 'App crashes every time I try to login. I cannot use the app at all!'
+    title     = 'App crashes on login — NullPointerException in session handler'
+    steps     =
+      '1. Open ShopEase application\n' +
+      '2. Enter any username/email\n' +
+      '3. Enter any password\n' +
+      '4. Select "Trigger Bug #1" option\n' +
+      '5. Click Sign In button\n' +
+      '6. Observe: Red error box appears, login fails'
+    expected  = 'User should be logged in and redirected to home page with products'
+    actual    =
+      'Login fails with error: Cannot read properties of null (reading "value"). ' +
+      'Session token was never initialized. User cannot login at all.'
+    method    =
+      'Manual testing on browser. Reproduced 5 times consistently — crash occurs ' +
+      'every time Bug #1 option is selected. Normal login (no bug) works correctly. ' +
+      'Browser console shows TypeError at AuthService.js:47. ' +
+      'Root cause: sessionToken variable set to null instead of calling generateToken(email).'
+    evidence  =
+      'Bug reproduced 5 times consistently. ' +
+      'Console error: Cannot read properties of null (reading "value") at AuthService.js:47. ' +
+      'Normal login works — bug is isolated to session token initialization code.'
+
+  } else if (allText.includes('discount') || allText.includes('overflow') || allText.includes('save50')) {
+    module    = 'Cart / Discount System'
+    complaint = 'The coupon SAVE50 is making my total negative! My cart shows -₹12000!'
+    title     = 'SAVE50 coupon causes negative total — discount calculation overflow'
+    steps     =
+      '1. Login to ShopEase\n' +
+      '2. Add any product to cart (e.g. Wireless Headphones ₹2499)\n' +
+      '3. Go to Cart page\n' +
+      '4. Enter coupon code: SAVE50\n' +
+      '5. Click Apply\n' +
+      '6. Observe: Total shows large negative number'
+    expected  = 'SAVE50 coupon should apply 50% discount. For ₹2499 subtotal, total should be ₹1249'
+    actual    =
+      'Total becomes a large negative number (e.g. -₹9996 for ₹2499 item). ' +
+      'Discount is calculated as 500% instead of 50%. ' +
+      'User could checkout with negative total causing financial loss to company.'
+    method    =
+      'Manual testing. Added Wireless Headphones (₹2499) to cart. ' +
+      'Applied SAVE50 — total showed -₹9996 (500% applied instead of 50%). ' +
+      'Tested with Smart Watch (₹4999) — same negative total. ' +
+      'Verified: SAVE10 coupon works correctly (10% applied). ' +
+      'Root cause identified: CartService.js line 89 uses multiplier 5.0 instead of 0.5.'
+    evidence  =
+      'Reproduced every time SAVE50 is applied. ' +
+      'SAVE10 (correct): discount = subtotal * 0.1 — works fine. ' +
+      'SAVE50 (buggy): discount = subtotal * 5.0 — should be 0.5. ' +
+      'Financial risk: Users can exploit for free purchases.'
+
+  } else if (allText.includes('webhook') || allText.includes('order creation') || allText.includes('timeout')) {
+    module    = 'Payment / Order Management'
+    complaint = 'I paid via UPI but no order was created! Money is gone but I have no order!'
+    title     = 'UPI payment deducted but order not created — webhook timeout'
+    steps     =
+      '1. Login to ShopEase\n' +
+      '2. Add product to cart\n' +
+      '3. Go to Cart → Proceed to Payment\n' +
+      '4. Select UPI payment method\n' +
+      '5. Click Pay Now\n' +
+      '6. Wait 3 seconds for processing\n' +
+      '7. Check Orders page — empty\n' +
+      '8. Error message: Payment processed but order not created'
+    expected  =
+      'After UPI payment, order should be created immediately ' +
+      'and user should see order confirmation with order ID'
+    actual    =
+      'Payment confirmed by UPI gateway (money deducted). ' +
+      'But order is never created in system — Orders page remains empty. ' +
+      'Error shown: webhook timeout 2000ms exceeded. Order ID = null.'
+    method    =
+      'Manual testing. Selected UPI payment — payment processing animation played. ' +
+      'After 3 seconds, Orders page showed payment issue error. ' +
+      'Tested with Card payment — works correctly, order created. ' +
+      'Tested with COD — works correctly. Issue specific to UPI webhook. ' +
+      'Log shows: webhook_timeout=2000ms, order_id=null, transaction rolled back.'
+    evidence  =
+      'Critical financial bug. Reproduced 3 times with UPI. ' +
+      'Card and COD work correctly — UPI webhook timeout is the root cause. ' +
+      'OrderService.js line 156: timeout set to 2000ms (should be 30000ms for UPI). ' +
+      'Payment gateway shows SUCCESS but order system shows null.'
+  }
+
+  const freq    = errors.length >= 5 ? 'Always'
+                : errors.length >= 3 ? 'Often'
+                : errors.length >= 1 ? 'Occasionally' : 'Once'
+  const repro   = errors.length >= 5 ? 'Every time'
+                : errors.length >= 4 ? '4-5 times'
+                : errors.length >= 2 ? '2-3 times' : '1 time'
+
+  // Build structured log file
+  let c = ''
+  c += `========================================\n`
+  c += `SHOPEASE APPLICATION ERROR LOG\n`
+  c += `========================================\n`
+  c += `App: ShopEase\n`
+  c += `Version: v2.1.0\n`
+  c += `Generated: ${ts}\n`
+  c += `Device: ${device}\n`
+  c += `OS: ${os}\n`
+  c += `Total Errors: ${errorCount}\n`
+  c += `Total Warnings: ${warns.length}\n`
+  c += `========================================\n\n`
+  c += `--- RAW LOG ENTRIES ---\n\n`
+  logLines.forEach(l => {
+    c += `[${l.ts}] [${l.level}] ${l.message}\n`
+    if (l.details) c += `  → ${l.details}\n`
+    c += '\n'
+  })
+  c += `\n========================================\n`
+  c += `BUGSENSE AUTO-FILL DATA\n`
+  c += `========================================\n`
+  c += `APP_NAME=ShopEase\n`
+  c += `APP_VERSION=v2.1.0\n`
+  c += `APP_MODULE=${module}\n`
+  c += `USER_COMPLAINT=${complaint}\n`
+  c += `BUG_TITLE=${title}\n`
+  c += `STEPS_TO_REPRODUCE=${steps}\n`
+  c += `EXPECTED_BEHAVIOR=${expected}\n`
+  c += `ACTUAL_BEHAVIOR=${actual}\n`
+  c += `DEVICE=${device}\n`
+  c += `OS=${os}\n`
+  c += `FREQUENCY=${freq}\n`
+  c += `TESTING_METHOD=${method}\n`
+  c += `EVIDENCE_NOTES=${evidence}\n`
+  c += `REPRODUCTION_COUNT=${repro}\n`
+  c += `ERROR_COUNT=${errorCount}\n`
+  c += `LAST_ERROR=${lastErr?.message || 'None'}\n`
+  c += `ERROR_STACK=${lastErr?.details || 'None'}\n`
+
+  const blob = new Blob([c], { type:'text/plain' })
+  const url  = URL.createObjectURL(blob)
+  const a    = document.createElement('a')
+  a.href = url
+  a.download = `shopease_log_${Date.now()}.txt`
+  a.click()
+  URL.revokeObjectURL(url)
+  log('INFO', 'Log file downloaded by tester for BugSense upload')
+}
+
+// ── AUTH — Bug #1 ──────────────────────────────────────────
+// function doLogin() {
+//   const email    = document.getElementById('login-email').value.trim()
+//   const pass     = document.getElementById('login-password').value.trim()
+//   const selected = document.querySelector('input[name="bug"]:checked')?.value || 'none'
+//   const errBox   = document.getElementById('login-error')
+
+//   errBox.classList.remove('show')
+
+//   if (!email || !pass) {
+//     errBox.textContent = 'Please enter username and password'
+//     errBox.classList.add('show')
+//     log('WARN', 'Login attempt with empty fields')
+//     return
+//   }
+
+//   log('INFO', 'Login attempt started', `user=${email} scenario=${selected}`)
+
+//   if (selected === 'bug1') {
+//     // ══════════════════════════════════════════════
+//     // BUG #1 — INTENTIONAL FAULT
+//     // Error:   Developer forgot to call generateToken()
+//     // Fault:   sessionToken = null (uninitialised)
+//     // Failure: Crash — cannot read .value of null
+//     // ══════════════════════════════════════════════
+//     log('INFO', 'Remember-me / session init started...')
+//     try {
+//       let sessionToken = null
+//       // FAULT: Developer intended → sessionToken = generateToken(email)
+//       // but forgot to call the function. sessionToken stays null.
+
+//       const tokenValue = sessionToken.value   // ← CRASHES HERE
+//       localStorage.setItem('session', tokenValue)
+
+//     } catch (e) {
+//       log('ERROR',
+//         'NullPointerException: sessionToken is null',
+//         `at AuthService.handleLogin() → sessionToken.value\n` +
+//         `  Error: ${e.message}\n` +
+//         `  Stack: AuthService.js:47 → LoginPage.doLogin():23\n` +
+//         `  Root cause: sessionToken never initialised (should call generateToken(email))\n` +
+//         `  Fix: let sessionToken = generateToken(email)  // line 47`
+//       )
+//       errBox.innerHTML =
+//         `<strong>⚠️ Application Error — Bug #1 Triggered</strong><br>` +
+//         `Cannot read properties of null (reading 'value')<br>` +
+//         `<small style="color:#7f1d1d">` +
+//         `NullPointerException at AuthService.js:47<br>` +
+//         `Open 📋 View Logs to see full stack trace.<br>` +
+//         `Download log → Upload to BugSense to report this bug.</small>`
+//       errBox.classList.add('show')
+//       // Open log panel automatically so tester sees the error
+//       document.getElementById('log-panel').classList.add('show')
+//     }
+//     return   // ← login blocked — user cannot proceed
+//   }
+
+//   // ── Normal login — no bug selected ──────────────────────
+//   currentUser = { email, name: email.split('@')[0] || email }
+//   document.getElementById('nav-user').textContent = `👤 ${currentUser.name}`
+//   document.getElementById('logout-btn').style.display = 'block'
+//   log('INFO', 'Login successful', `user=${email}`)
+//   renderProducts()
+//   showPage('home')
+// }
+
+function doLogin() {
+  const email      = document.getElementById('login-email').value.trim()
+  const pass       = document.getElementById('login-password').value.trim()
+  const rememberMe = document.getElementById('remember-me').checked
+  const errBox     = document.getElementById('login-error')
+
+  errBox.classList.remove('show')
+
+  if (!email || !pass) {
+    errBox.textContent = 'Please enter username and password'
+    errBox.classList.add('show')
+    log('WARN', 'Login attempted with empty fields')
+    return
+  }
+
+  log('INFO', 'Login attempt', `user=${email} rememberMe=${rememberMe}`)
+
+  if (rememberMe) {
+    log('INFO', 'Remember Me checked — initializing session token...')
+
+    try {
+
+      // ════════════════════════════════════════════════════════
+      // BUG CODE — Developer's original faulty code
+      // ERROR:  Developer forgot to call generateToken(email)
+      // FAULT:  sessionToken is null — .value access crashes
+      // FAILURE: User sees error, cannot login
+      // ════════════════════════════════════════════════════════
+      let sessionToken = null
+      const tokenValue = sessionToken.value   // ← CRASHES: null.value
+      localStorage.setItem('session', tokenValue)
+      // ════════════════════════════════════════════════════════
+
+      // ════════════════════════════════════════════════════════
+      // FIX CODE — Developer uncomments this after bug report
+      // Developer received bug report from BugSense
+      // Fix: properly initialize sessionToken before use
+      // Commit: "Fix #1 — initialize sessionToken before access"
+      // ════════════════════════════════════════════════════════
+      // let sessionToken = generateToken(email)  // ← FIX LINE 1
+      // const tokenValue = sessionToken.value    // ← now works
+      // localStorage.setItem('session', tokenValue)
+      // log('INFO', '[BUG #1 FIXED] Session token initialized', `token=${tokenValue.substring(0,20)}...`)
+      // ════════════════════════════════════════════════════════
+
+    } catch (e) {
+      log('ERROR',
+        'NullPointerException: sessionToken is null',
+        `at AuthService.handleLogin() → sessionToken.value\n` +
+        `  Error: ${e.message}\n` +
+        `  Stack: AuthService.js:47 → LoginPage.doLogin():23\n` +
+        `  Root cause: sessionToken = null (generateToken() never called)\n` +
+        `  Fix: let sessionToken = generateToken(email)  ← line 47`
+      )
+      errBox.innerHTML =
+        `<strong>⚠️ Application Error</strong><br>` +
+        `Cannot read properties of null (reading 'value')<br>` +
+        `<small style="color:#991b1b">` +
+        `Error at AuthService.js:47 — NullPointerException<br>` +
+        `Open 📋 View Logs → Download Log File → Report in BugSense</small>`
+      errBox.classList.add('show')
+      document.getElementById('log-panel').classList.add('show')
+      return
+    }
+  }
+
+  // Normal login success
+  currentUser = { email, name: email.split('@')[0] || email }
+  document.getElementById('nav-user').textContent = `👤 ${currentUser.name}`
+  document.getElementById('logout-btn').style.display = 'block'
+  log('INFO', 'Login successful', `user=${email}`)
+  renderProducts()
+  showPage('home')
+}
+
+function logout() {
+  currentUser = null; cart = []
+  document.getElementById('nav-user').textContent = ''
+  document.getElementById('logout-btn').style.display = 'none'
+  document.getElementById('cart-count').textContent = '0'
+  log('INFO', 'User logged out')
+  showPage('login')
+}
+
+// ── Products ───────────────────────────────────────────────
+function renderProducts() {
+  document.getElementById('products-grid').innerHTML =
+    products.map(p => `
+      <div class="product-card">
+        <div class="product-img">${p.emoji}</div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">₹${p.price.toLocaleString()}</div>
+          <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>`).join('')
+}
+
+function addToCart(id) {
+  const p  = products.find(p => p.id === id)
+  const ex = cart.find(c => c.id === id)
+  if (ex) ex.qty++; else cart.push({ ...p, qty:1 })
+  document.getElementById('cart-count').textContent = cart.length
+  log('INFO', 'Product added to cart', `product=${p.name} price=₹${p.price}`)
+}
+
+// ── Cart — Bug #2 ──────────────────────────────────────────
+function renderCart() {
+  const list  = document.getElementById('cart-items-list')
+  const empty = document.getElementById('cart-empty')
+  const total = document.getElementById('cart-total-section')
+
+  if (cart.length === 0) {
+    list.innerHTML = ''
+    empty.style.display = 'block'
+    total.style.display = 'none'
+    return
+  }
+  empty.style.display = 'none'
+  total.style.display = 'block'
+  list.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div>
+        <div style="font-weight:600">${i.emoji} ${i.name}</div>
+        <div style="color:#64748b; font-size:13px">₹${i.price} × ${i.qty}</div>
+      </div>
+      <div style="font-weight:700; color:#6366f1">₹${(i.price*i.qty).toLocaleString()}</div>
+    </div>`).join('')
+  updateTotals()
+}
+
+function applyCoupon() {
+  const code    = document.getElementById('coupon-input').value.trim().toUpperCase()
+  const msgEl   = document.getElementById('coupon-msg')
+  const subtotal = cart.reduce((s,i) => s + i.price*i.qty, 0)
+
+  log('INFO', 'Coupon apply attempted', `code=${code} subtotal=₹${subtotal}`)
+
+  if (code === 'SAVE10') {
+    discount = subtotal * 0.1
+    msgEl.style.color = '#16a34a'
+    msgEl.textContent = '✅ SAVE10 applied — 10% discount!'
+    log('INFO', 'Coupon SAVE10 valid', `discount=₹${discount}`)
+
+  } else if (code === 'SAVE50') {
+    // ══════════════════════════════════════════════
+    // BUG #2 — INTENTIONAL FAULT
+    // Error:   Developer typed 5.0 instead of 0.5
+    // Fault:   discount = subtotal * 5.0 (500%)
+    // Failure: Total becomes large negative number
+    // Fix:     discount = subtotal * 0.5  (50%)
+    // ══════════════════════════════════════════════
+    log('WARN', 'Applying SAVE50 coupon...', `subtotal=₹${subtotal}`)
+    discount = subtotal * 5.0   // ← FAULT (should be 0.5)
+    // FIX CODE — developer uncomments this after bug report received
+    // discount = subtotal * 0.5   // FIX: correct 50% discount
+    const bugTotal = subtotal - discount
+    log('ERROR',
+      'Discount calculation overflow — negative total produced',
+      `subtotal=₹${subtotal} | discount=₹${discount} | total=₹${bugTotal}\n` +
+      `  at CartService.applyDiscount() CartService.js:89\n` +
+      `  Bug: discount = subtotal * 5.0  (500% applied — developer typo)\n` +
+      `  Fix: discount = subtotal * 0.5  (correct 50%)\n` +
+      `  Financial risk: users can checkout with negative amount`
+    )
+    msgEl.style.color = '#dc2626'
+    msgEl.textContent = '⚠️ SAVE50 applied — WARNING: check total below!'
+
+  } else if (code === '') {
+    discount = 0; msgEl.textContent = ''
+  } else {
+    discount = 0
+    msgEl.style.color = '#dc2626'
+    msgEl.textContent = '❌ Invalid coupon code. Try SAVE10 or SAVE50.'
+    log('WARN', 'Invalid coupon entered', `code=${code}`)
+  }
+  updateTotals()
+}
+
+function updateTotals() {
+  const subtotal = cart.reduce((s,i) => s + i.price*i.qty, 0)
+  const total    = subtotal - discount
+  const totalEl  = document.getElementById('total')
+
+  document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`
+  document.getElementById('discount').textContent = `-₹${discount.toLocaleString()}`
+  document.getElementById('pay-amount').textContent = `₹${total.toLocaleString()}`
+
+  if (total < 0) {
+    totalEl.style.color = '#dc2626'
+    totalEl.textContent = `₹${total.toLocaleString()} ⚠️ INVALID AMOUNT`
+  } else {
+    totalEl.style.color = ''
+    totalEl.textContent = `₹${total.toLocaleString()}`
+  }
+}
+
+// ── Payment — Bug #3 ───────────────────────────────────────
+function selectPM(method) {
+  selectedPM = method
+  document.querySelectorAll('.payment-method').forEach(e => e.classList.remove('selected'))
+  document.getElementById(`pm-${method}`).classList.add('selected')
+}
+
+function doPayment() {
+  const btn = document.getElementById('pay-btn')
+
+  if (selectedPM === 'upi') {
+    // ══════════════════════════════════════════════
+    // BUG #3 — INTENTIONAL FAULT
+    // Error:   Developer set webhook timeout = 2000ms (too short)
+    // Fault:   UPI callback arrives after 2000ms — already timed out
+    // Failure: Payment deducted, order_id = null, no order created
+    // Fix:     Increase timeout to 30000ms + add retry logic
+    // ══════════════════════════════════════════════
+    const amount = document.getElementById('pay-amount').textContent
+    log('INFO', 'UPI payment initiated', `amount=${amount}`)
+    btn.innerHTML = '<span class="spinner"></span>Processing UPI payment...'
+    btn.disabled  = true
+
+    setTimeout(() => {
+      log('INFO', 'Payment request sent to UPI gateway', `amount=${amount}`)
+      log('INFO', 'Awaiting UPI confirmation...')
+    }, 500)
+
+    setTimeout(() => {
+      log('INFO', 'UPI gateway confirmed payment SUCCESS',
+        `payment_id=PAY_${Date.now()} status=SUCCESS gateway=UPI`)
+      log('INFO', 'Attempting to create order in system...')
+      log('WARN', 'OrderService response slow...',
+        `webhook_timeout=2000ms | elapsed=1800ms | threshold approaching`)
+    }, 1800)
+
+    setTimeout(() => {
+      log('ERROR',
+        'Order creation failed — webhook timeout exceeded',
+        `payment_id=PAY_${Date.now()} | gateway_status=SUCCESS | order_id=null\n` +
+        `  at OrderService.createOrder() OrderService.js:156\n` +
+        `  Webhook timeout: 2000ms exceeded (UPI callback needs ~5000ms)\n` +
+        `  Database transaction rolled back — order NOT saved\n` +
+        `  Money deducted from user account but no order created\n` +
+        `  Fix: increase webhook_timeout from 2000ms to 30000ms`
+      )
+      btn.innerHTML = 'Pay Now'
+      btn.disabled  = false
+      showPage('orders')
+      renderOrders(true)
+      document.getElementById('log-panel').classList.add('show')
+    }, 3200)
+
+  } else {
+    // Card / COD — works correctly
+    log('INFO', `${selectedPM.toUpperCase()} payment initiated`)
+    orders.push({
+      id:     `ORD${Date.now()}`,
+      items:  [...cart],
+      status: 'Processing',
+      date:   new Date().toLocaleDateString('en-IN')
+    })
+    cart = []
+    document.getElementById('cart-count').textContent = '0'
+    log('INFO', 'Order created successfully',
+      `order_id=ORD${Date.now()} items=${orders.slice(-1)[0].items.length}`)
+    showPage('orders')
+    renderOrders(false)
+  }
+}
+
+function renderOrders(bugTriggered) {
+  const el = document.getElementById('orders-list')
+  const extra = bugTriggered ? `
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:20px; margin-bottom:16px;">
+      <h3 style="color:#dc2626; margin-bottom:8px;">⚠️ Payment Issue — Bug #3</h3>
+      <p style="color:#7f1d1d; font-size:14px; margin-bottom:6px;">
+        Your UPI payment was processed successfully, but your order could not be created due to a system error.
+      </p>
+      <p style="color:#94a3b8; font-size:12px;">
+        Reference: PAY_${Date.now()} | Status: PAYMENT SUCCESS, ORDER FAILED<br>
+        Open 📋 View Logs → Download Log File → Upload to BugSense to report this bug.
+      </p>
+    </div>` : ''
+  el.innerHTML = extra + (orders.length === 0
+    ? `<p style="color:#94a3b8; text-align:center; padding:40px">No orders yet</p>`
+    : orders.map(o => `
+        <div class="order-card">
+          <div>
+            <div style="font-weight:700">Order #${o.id}</div>
+            <div style="color:#64748b; font-size:13px">${o.date}</div>
+            <div style="color:#94a3b8; font-size:12px; margin-top:4px">${o.items.map(i=>i.name).join(', ')}</div>
+          </div>
+          <span class="status-badge status-processing">${o.status}</span>
+        </div>`).join(''))
+}
+
+// ── Navigation ─────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+  document.getElementById(`page-${name}`).classList.add('active')
+  if (name === 'cart') renderCart()
+  if (name === 'orders' && !document.getElementById('orders-list').innerHTML)
+    renderOrders(false)
+  log('INFO', 'Page navigation', `to=${name}`)
+}
+
+function showTab(btn) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'))
+  btn.classList.add('active')
+}
+
+// ── Init ───────────────────────────────────────────────────
+log('INFO', 'ShopEase v2.1.0 initialized', 'Environment: Demo/Testing | 3 bugs embedded for demonstration')
+log('INFO', 'Session started', new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'}))
+</script>
+</body>
+</html>

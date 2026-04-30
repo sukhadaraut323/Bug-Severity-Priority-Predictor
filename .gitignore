@@ -1,0 +1,83 @@
+# ----------------------
+
+# Python (Backend)
+
+# ----------------------
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual environment
+
+venv/
+env/
+.venv/
+
+# ----------------------
+
+# ML Models / Data
+
+# ----------------------
+
+*.pkl
+*.h5
+*.pt
+*.joblib
+*.csv  # (remove this line if you WANT to upload your dataset)
+
+# ----------------------
+
+# Logs
+
+# ----------------------
+
+*.log
+test_log.txt
+
+# ----------------------
+
+# Node / Frontend
+
+# ----------------------
+
+node_modules/
+dist/
+build/
+
+# Vite cache
+
+.vite/
+
+# ----------------------
+
+# Environment Variables
+
+# ----------------------
+
+.env
+.env.local
+.env.*
+
+# ----------------------
+
+# OS / Editor
+
+# ----------------------
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ----------------------
+
+# Misc
+
+# ----------------------
+
+*.tmp
+*.swp

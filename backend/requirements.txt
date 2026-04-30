@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pydantic
+httpx
+passlib[bcrypt]
+python-multipart
+scikit-learn
